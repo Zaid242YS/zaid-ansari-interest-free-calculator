@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interest-Free Savings Pool Calculator | Halal Group Financing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a5632 0%, #2d7a4d 50%, #1a5632 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .bismillah {
+            font-family: 'Traditional Arabic', 'Scheherazade', serif;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #1a5632;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f5e9;
+            font-size: 1.3rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        .input-group small {
+            display: block;
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        input[type="number"], input[type="text"], select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="number"]:focus, input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: #1a5632;
+            box-shadow: 0 0 0 3px rgba(26, 86, 50, 0.1);
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #1a5632, #2d7a4d);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 86, 50, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #868e96);
+            margin-top: 10px;
+        }
+
+        .btn-lottery {
+            background: linear-gradient(135deg, #d4af37, #c9a227);
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary-item {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .summary-item.highlight {
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            color: #333;
+        }
+
+        .summary-item h3 {
+            font-size: 0.9rem;
+            color: #1a5632;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-item.highlight h3 {
+            color: #333;
+        }
+
+        .summary-item p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a5632;
+        }
+
+        .summary-item.highlight p {
+            color: #333;
+        }
+
+        .participants-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .participants-table th,
+        .participants-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .participants-table th {
+            background: #1a5632;
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        .participants-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .participants-table tr.selected {
+            background: linear-gradient(135deg, #fff3cd, #ffeeba);
+        }
+
+        .participants-table tr.selected td {
+            font-weight: 600;
+        }
+
+        .status-pending {
+            color: #6c757d;
+            font-style: italic;
+        }
+
+        .status-received {
+            color: #1a5632;
+            font-weight: 600;
+        }
+
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .lottery-section {
+            background: linear-gradient(135deg, #fff9e6, #fff3cd);
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .lottery-section h3 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .lottery-result {
+            font-size: 1.3rem;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .lottery-result.show {
+            display: block;
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .winner-name {
+            color: #1a5632;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #1976d2;
+            padding: 15px 20px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 20px;
+        }
+
+        .info-box h4 {
+            color: #1565c0;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .currency-select {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .currency-select select {
+            width: 100px;
+        }
+
+        .currency-select input {
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+
+        footer a {
+            color: #d4af37;
+            text-decoration: none;
+        }
+
+        .reset-btn {
+            background: #dc3545;
+            margin-top: 15px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1a5632, #2d7a4d);
+            transition: width 0.5s ease;
+        }
+
+        .month-indicator {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <h1>Interest-Free Savings Pool Calculator</h1>
+            <p>Halal Group Financing Tool | Committee / Chit Fund / Jamaiyah System</p>
+        </header>
+
+        <div class="card">
+            <h2>📊 Pool Configuration</h2>
+            
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="targetAmount">Target Amount (Total Pool Goal)</label>
+                    <div class="currency-select">
+                        <select id="currency">
+                            <option value="$">$ USD</option>
+                            <option value="€">€ EUR</option>
+                            <option value="£">£ GBP</option>
+                            <option value="RM">RM MYR</option>
+                            <option value="AED">AED</option>
+                            <option value="EGP">EGP</option>
+                            <option value="₹">₹ INR</option>
+                            <option value="PKR">PKR</option>
+                        </select>
+                        <input type="number" id="targetAmount" placeholder="e.g., 75000" min="1">
+                    </div>
+                    <small>The total cost of the item (e.g., container home)</small>
+                </div>
+                
+                <div class="input-group">
+                    <label for="participants">Number of Participants</label>
+                    <input type="number" id="participants" placeholder="e.g., 10" min="2" max="100">
+                    <small>Minimum 2, Maximum 100 participants</small>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="itemName">Item/Purpose Name (Optional)</label>
+                <input type="text" id="itemName" placeholder="e.g., Container Home, Vehicle, Business Equipment">
+                <small>Describe what the pool is financing</small>
+            </div>
+
+            <button class="btn" onclick="calculatePool()">Calculate Pool Details</button>
+        </div>
+
+        <div class="card results" id="resultsCard">
+            <h2>📈 Pool Summary</h2>
+            
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <h3>Monthly Contribution</h3>
+                    <p id="monthlyContrib">-</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Pool Duration</h3>
+                    <p id="poolDuration">-</p>
+                </div>
+                <div class="summary-item">
+                    <h3>Monthly Pool Total</h3>
+                    <p id="monthlyPool">-</p>
+                </div>
+                <div class="summary-item highlight">
+                    <h3>Payout Per Winner</h3>
+                    <p id="payoutAmount">-</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>ℹ️ How This Works</h4>
+                <p id="explanationText">-</p>
+            </div>
+
+            <div class="lottery-section">
+                <h3>🎲 Monthly Lottery Draw Simulator</h3>
+                <p>Simulate the lottery draw to see who receives this month's pool</p>
+                <select id="currentMonth" style="margin: 10px 0; padding: 10px; border-radius: 8px;">
+                    <option value="1">Month 1</option>
+                </select>
+                <br>
+                <button class="btn btn-lottery" onclick="drawLottery()">Draw Winner</button>
+                <button class="btn btn-secondary" onclick="resetLottery()">Reset All Draws</button>
+                
+                <div class="lottery-result" id="lotteryResult">
+                    <p>🎉 Winner: <span class="winner-name" id="winnerName">-</span></p>
+                    <p id="winnerDetails">-</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 25px; margin-bottom: 15px; color: #1a5632;">📋 Participant Schedule</h3>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p class="month-indicator" id="monthIndicator">0 of 0 participants have received their payout</p>
+            
+            <div class="table-container">
+                <table class="participants-table" id="participantsTable">
+                    <thead>
+                        <tr>
+                            <th>Participant #</th>
+                            <th>Draw Month</th>
+                            <th>Total Contributed by Draw</th>
+                            <th>Remaining to Contribute</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <button class="btn reset-btn" onclick="resetCalculator()">Start New Calculation</button>
+        </div>
+
+        <div class="card">
+            <h2>📖 About Interest-Free Savings Pools</h2>
+            <div class="info-box" style="background: #f8f9fa; border-left-color: #1a5632;">
+                <h4 style="color: #1a5632;">A Halal Alternative to Interest-Based Financing</h4>
+                <p>This savings pool system (known as "Chit Fund," "Committee," "Jamaiyah," "Tandas," or "Paluwagan" in various cultures) is a time-honored method of community-based financing that avoids interest (riba). All participants contribute equally, and one member receives the pooled amount each period through a lottery draw. This system builds community trust, encourages savings discipline, and provides access to larger sums without interest charges.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>Developed by <a href="#">Balanced Middle Path Solutions</a></p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">A halal approach to community financing</p>
+        </footer>
+    </div>
+
+    <script>
+        let poolData = {
+            targetAmount: 0,
+            participants: 0,
+            monthlyContribution: 0,
+            currency: '$',
+            itemName: '',
+            winners: [],
+            currentMonth: 1
+        };
+
+        function formatCurrency(amount) {
+            return poolData.currency + amount.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function calculatePool() {
+            const targetAmount = parseFloat(document.getElementById('targetAmount').value);
+            const participants = parseInt(document.getElementById('participants').value);
+            const currency = document.getElementById('currency').value;
+            const itemName = document.getElementById('itemName').value || 'Pool Item';
+
+            // Validation
+            if (!targetAmount || targetAmount <= 0) {
+                alert('Please enter a valid target amount greater than 0');
+                return;
+            }
+            if (!participants || participants < 2) {
+                alert('Please enter at least 2 participants');
+                return;
+            }
+            if (participants > 100) {
+                alert('Maximum 100 participants allowed');
+                return;
+            }
+
+            // Calculate values
+            const monthlyContribution = targetAmount / participants;
+            const monthlyPoolTotal = monthlyContribution * participants;
+
+            // Store data
+            poolData = {
+                targetAmount,
+                participants,
+                monthlyContribution,
+                currency,
+                itemName,
+                winners: [],
+                currentMonth: 1
+            };
+
+            // Update display
+            document.getElementById('monthlyContrib').textContent = formatCurrency(monthlyContribution);
+            document.getElementById('poolDuration').textContent = participants + ' months';
+            document.getElementById('monthlyPool').textContent = formatCurrency(monthlyPoolTotal);
+            document.getElementById('payoutAmount').textContent = formatCurrency(targetAmount);
+
+            // Explanation text
+            const explanation = `Each of the ${participants} participants contributes ${formatCurrency(monthlyContribution)} per month. 
+            Every month, ${formatCurrency(targetAmount)} is pooled together and one participant is selected by lottery to receive the full amount for their ${itemName}. 
+            The pool runs for ${participants} months until everyone has received their payout. 
+            Each participant contributes a total of ${formatCurrency(targetAmount)} over the full period (${formatCurrency(monthlyContribution)} × ${participants} months).`;
+            document.getElementById('explanationText').textContent = explanation;
+
+            // Populate month selector
+            const monthSelect = document.getElementById('currentMonth');
+            monthSelect.innerHTML = '';
+            for (let i = 1; i <= participants; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.textContent = `Month ${i}`;
+                monthSelect.appendChild(option);
+            }
+
+            // Build table
+            buildParticipantsTable();
+
+            // Show results
+            document.getElementById('resultsCard').classList.add('show');
+            document.getElementById('resultsCard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function buildParticipantsTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            for (let i = 1; i <= poolData.participants; i++) {
+                const row = document.createElement('tr');
+                row.id = `participant-${i}`;
+                
+                const winnerIndex = poolData.winners.indexOf(i);
+                const isWinner = winnerIndex !== -1;
+                const drawMonth = isWinner ? winnerIndex + 1 : '-';
+                
+                let contributedByDraw = '-';
+                let remainingToContribute = '-';
+                let status = '<span class="status-pending">Pending</span>';
+                
+                if (isWinner) {
+                    const monthWon = winnerIndex + 1;
+                    contributedByDraw = formatCurrency(poolData.monthlyContribution * monthWon);
+                    remainingToContribute = formatCurrency(poolData.monthlyContribution * (poolData.participants - monthWon));
+                    status = '<span class="status-received">✓ Received</span>';
+                    row.classList.add('selected');
+                }
+
+                row.innerHTML = `
+                    <td>Participant ${i}</td>
+                    <td>${drawMonth !== '-' ? 'Month ' + drawMonth : '<em>Not yet drawn</em>'}</td>
+                    <td>${contributedByDraw}</td>
+                    <td>${remainingToContribute}</td>
+                    <td>${status}</td>
+                `;
+                tbody.appendChild(row);
+            }
+
+            updateProgress();
+        }
+
+        function drawLottery() {
+            const selectedMonth = parseInt(document.getElementById('currentMonth').value);
+            
+            // Check if this month already has a winner
+            if (poolData.winners.length >= selectedMonth) {
+                alert(`Month ${selectedMonth} already has a winner! Select a later month or reset the draws.`);
+                return;
+            }
+
+            // Check if we need to draw previous months first
+            if (selectedMonth > poolData.winners.length + 1) {
+                alert(`Please draw for Month ${poolData.winners.length + 1} first, or reset to start over.`);
+                return;
+            }
+
+            // Get available participants (not yet won)
+            const availableParticipants = [];
+            for (let i = 1; i <= poolData.participants; i++) {
+                if (!poolData.winners.includes(i)) {
+                    availableParticipants.push(i);
+                }
+            }
+
+            if (availableParticipants.length === 0) {
+                alert('All participants have already received their payout!');
+                return;
+            }
+
+            // Random selection
+            const randomIndex = Math.floor(Math.random() * availableParticipants.length);
+            const winner = availableParticipants[randomIndex];
+            
+            poolData.winners.push(winner);
+            poolData.currentMonth = selectedMonth + 1;
+
+            // Update display
+            document.getElementById('winnerName').textContent = `Participant ${winner}`;
+            
+            const contributedSoFar = poolData.monthlyContribution * selectedMonth;
+            const remainingMonths = poolData.participants - selectedMonth;
+            const remainingContribution = poolData.monthlyContribution * remainingMonths;
+            
+            document.getElementById('winnerDetails').innerHTML = `
+                Month ${selectedMonth} Winner receives ${formatCurrency(poolData.targetAmount)}<br>
+                <small>Contributed ${formatCurrency(contributedSoFar)} before receiving | 
+                Will contribute ${formatCurrency(remainingContribution)} over remaining ${remainingMonths} months</small>
+            `;
+
+            document.getElementById('lotteryResult').classList.add('show');
+
+            // Update month selector to next month
+            if (selectedMonth < poolData.participants) {
+                document.getElementById('currentMonth').value = selectedMonth + 1;
+            }
+
+            // Rebuild table
+            buildParticipantsTable();
+        }
+
+        function resetLottery() {
+            poolData.winners = [];
+            poolData.currentMonth = 1;
+            document.getElementById('currentMonth').value = 1;
+            document.getElementById('lotteryResult').classList.remove('show');
+            buildParticipantsTable();
+        }
+
+        function updateProgress() {
+            const progress = (poolData.winners.length / poolData.participants) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('monthIndicator').textContent = 
+                `${poolData.winners.length} of ${poolData.participants} participants have received their payout`;
+        }
+
+        function resetCalculator() {
+            document.getElementById('targetAmount').value = '';
+            document.getElementById('participants').value = '';
+            document.getElementById('itemName').value = '';
+            document.getElementById('resultsCard').classList.remove('show');
+            document.getElementById('lotteryResult').classList.remove('show');
+            poolData = {
+                targetAmount: 0,
+                participants: 0,
+                monthlyContribution: 0,
+                currency: '$',
+                itemName: '',
+                winners: [],
+                currentMonth: 1
+            };
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize with example values on load (optional - remove if not wanted)
+        window.onload = function() {
+            // Pre-fill example values
+            document.getElementById('targetAmount').value = '75000';
+            document.getElementById('participants').value = '10';
+            document.getElementById('itemName').value = 'Container Home';
+        };
+    </script>
+</body>
+</html>
